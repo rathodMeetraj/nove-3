@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>NOVE — The Art of Carrying | Ember · Aqua · Aero · Terra</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #e8d5b0;
+      --black: #0a0a0a;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --olive: #6b7c4a;
+      --cherry: #b83b3b;
+      --purple: #9b6b9e;
+      --heather-brown: #8b6b4a;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* LOADER */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+      animation: loaderFade 0.6s ease 2.2s forwards;
+    }
+
+    .loader-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--black);
+    }
+
+    .loader-logo span {
+      display: inline-block;
+      animation: letterDrop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .loader-logo span:nth-child(1) { animation-delay: 0.1s; }
+    .loader-logo span:nth-child(2) { animation-delay: 0.25s; }
+    .loader-logo span:nth-child(3) { animation-delay: 0.4s; }
+    .loader-logo span:nth-child(4) { animation-delay: 0.55s; }
+
+    .loader-line {
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      animation: lineGrow 1s ease 1s forwards;
+    }
+
+    .loader-tagline {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      color: var(--gray);
+      opacity: 0;
+      animation: fadeUp 0.5s ease 1.6s forwards;
+      text-transform: uppercase;
+    }
+
+    @keyframes letterDrop {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lineGrow {
+      to { width: 80px; }
+    }
+
+    @keyframes loaderFade {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeDown 0.8s ease 2.6s forwards;
+      background: transparent;
+      transition: background 0.3s, backdrop-filter 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.4em;
+      font-weight: 300;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-signin, .btn-signup {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-signin {
+      color: var(--gray);
+      padding: 10px 16px;
+    }
+
+    .btn-signin:hover {
+      color: var(--gold);
+    }
+
+    .btn-signup {
+      color: var(--white);
+      background: var(--black);
+      padding: 10px 24px;
+      font-weight: 500;
+    }
+
+    .btn-signup:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HERO SECTION */
+    #hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-left: 10vw;
+      max-width: 50%;
+    }
+
+    .hero-label {
+      font-size: 10px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 2.8s forwards;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(56px, 8vw, 120px);
+      font-weight: 300;
+      line-height: 0.95;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 3s forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      line-height: 2;
+      margin-bottom: 48px;
+      max-width: 360px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 3.2s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 3.4s forwards;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+      padding: 16px 40px;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      color: var(--black);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      transition: gap 0.3s;
+    }
+
+    .btn-ghost::after {
+      content: '→';
+      color: var(--gold);
+    }
+
+    .btn-ghost:hover {
+      gap: 20px;
+    }
+
+    /* SPLIT BAG STAGE */
+    .hero-visual {
+      position: absolute;
+      right: 5%;
+      top: 0;
+      bottom: 0;
+      width: 55%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bag-stage {
+      position: relative;
+      width: 560px;
+      height: 620px;
+    }
+
+    .bag-card {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+    }
+
+    .bag-card.active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.6s ease, visibility 0s linear 0s;
+      z-index: 5;
+    }
+
+    .split-quadrant {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .quad {
+      overflow: hidden;
+      background: #f3f0ea;
+      transition: transform 0.85s cubic-bezier(0.2, 0.9, 0.4, 1.1), opacity 0.5s;
+      will-change: transform;
+    }
+
+    .bag-card:not(.active) .quad {
+      transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(0.92);
+      opacity: 0.6;
+    }
+
+    .bag-card.active .quad {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+
+    .quad-bg {
+      width: 100%;
+      height: 100%;
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+      background-position: var(--bg-pos);
+    }
+
+    .quad-0 { --tx: -140px; --ty: -140px; }
+    .quad-1 { --tx: 140px; --ty: -140px; }
+    .quad-2 { --tx: -140px; --ty: 140px; }
+    .quad-3 { --tx: 140px; --ty: 140px; }
+
+    .bag-nav {
+      position: absolute;
+      bottom: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      z-index: 20;
+    }
+
+    .bag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ccc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .bag-dot.active {
+      background: var(--gold);
+      width: 28px;
+      border-radius: 4px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      color: var(--gray);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 3.8s forwards;
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: #ccc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      to { left: 100%; }
+    }
+
+    /* COLLECTION SECTION */
+    #collection {
+      padding: 120px 0 80px;
+      background: var(--white);
+    }
+
+    .section-header {
+      padding: 0 10vw 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .section-link {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+      padding-bottom: 2px;
+      transition: gap 0.3s;
+    }
+
+    .cards-scroll {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 0 10vw 40px;
+      scrollbar-width: none;
+    }
+
+    .cards-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-card {
+      flex: 0 0 300px;
+      background: #f5f5f5;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card-img {
+      height: 360px;
+      overflow: hidden;
+      position: relative;
+      background: #f5f5f5;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.6s;
+    }
+
+    .product-card:hover .card-img img {
+      transform: scale(1.05);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .product-card:hover .card-overlay {
+      opacity: 1;
+    }
+
+    .card-overlay-btn {
+      background: var(--gold);
+      color: var(--black);
+      padding: 12px;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .card-info {
+      padding: 20px 0 0;
+      background: #f5f5f5;
+    }
+
+    .card-color-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .color-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.2);
+    }
+
+    .swatch-black { background: #1a1a1a; }
+    .swatch-olive { background: #6b7c4a; }
+    .swatch-white { background: #e8e6e3; }
+    .swatch-cherry { background: #b83b3b; }
+    .swatch-purple { background: #9b6b9e; }
+    .swatch-heather-brown { background: #8b6b4a; }
+
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+    }
+
+    .card-price {
+      font-size: 14px;
+      color: var(--gold);
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .card-style {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 20px 0;
+      background: rgba(201, 169, 110, 0.04);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      display: flex;
+      gap: 40px;
+      padding: 0 40px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--gray);
+      flex-shrink: 0;
+    }
+
+    .marquee-sep {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    #feature {
+      padding: 120px 10vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .feature-visual {
+      position: relative;
+    }
+
+    .feature-img-main {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    .feature-img-accent {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      border: 4px solid var(--white);
+    }
+
+    .feature-tag {
+      position: absolute;
+      top: 30px;
+      left: -20px;
+      background: var(--gold);
+      color: black;
+      padding: 8px 16px;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+    }
+
+    .feature-list-text {
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    #banner {
+      position: relative;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5f0e8, #ede5d8);
+    }
+
+    .banner-content {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .banner-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.6em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .banner-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 6vw, 88px);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+
+    .banner-title span {
+      display: block;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    footer {
+      padding: 80px 10vw 40px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      letter-spacing: 0.3em;
+    }
+
+    .footer-desc {
+      font-size: 11px;
+      line-height: 2;
+      color: var(--gray);
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+      list-style: none;
+    }
+
+    .footer-col ul a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 11px;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--black);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 30px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 10px;
+      color: var(--gray);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .hero-content { max-width: 90%; padding-left: 5vw; }
+      .hero-visual { position: relative; width: 100%; margin-top: 30px; right: auto; }
+      #hero { flex-direction: column; height: auto; padding: 140px 0 60px; }
+      .bag-stage { width: 320px; height: 340px; }
+      .bag-nav { bottom: -50px; }
+      #feature { grid-template-columns: 1fr; gap: 40px; padding: 60px 5vw; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="loader-logo"><span>N</span><span>O</span><span>V</span><span>E</span></div>
+    <div class="loader-line"></div>
+    <div class="loader-tagline">Crafted for the discerning</div>
+  </div>
+
+  <nav id="navbar">
+    <a href="#" class="nav-logo">NOVE</a>
+    <ul class="nav-links">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#feature">Craftsmanship</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Stores</a></li>
+    </ul>
+    <div class="nav-buttons">
+      <button class="btn-signin" id="signInBtn">Sign In</button>
+      <button class="btn-signup" id="signUpBtn">Sign Up</button>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-label">Elemental Collection 2026</div>
+      <h1 class="hero-title">Carry <em>art,</em><br>live with<br>purpose.</h1>
+      <p class="hero-sub">Introducing Ember · Aqua · Aero · Terra — four elemental forces shaped into wearable sculptures.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-primary">Explore Collection</a>
+        <a href="#feature" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="bag-stage" id="bagStage">
+        <div class="bag-card active" data-index="0">
+          <div class="split-quadrant">
+            <div class="quad quad-0"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg'); background-position: 0% 0%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-1"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg'); background-position: 100% 0%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-2"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg'); background-position: 0% 100%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-3"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg'); background-position: 100% 100%; background-size: 200% 200%;"></div></div>
+          </div>
+        </div>
+        <div class="bag-card" data-index="1">
+          <div class="split-quadrant">
+            <div class="quad quad-0"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.46.jpeg'); background-position: 0% 0%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-1"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.46.jpeg'); background-position: 100% 0%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-2"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.46.jpeg'); background-position: 0% 100%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-3"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.46.jpeg'); background-position: 100% 100%; background-size: 200% 200%;"></div></div>
+          </div>
+        </div>
+        <div class="bag-card" data-index="2">
+          <div class="split-quadrant">
+            <div class="quad quad-0"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.47 (2).jpeg'); background-position: 0% 0%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-1"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.47 (2).jpeg'); background-position: 100% 0%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-2"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.47 (2).jpeg'); background-position: 0% 100%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-3"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.47 (2).jpeg'); background-position: 100% 100%; background-size: 200% 200%;"></div></div>
+          </div>
+        </div>
+        <div class="bag-card" data-index="3">
+          <div class="split-quadrant">
+            <div class="quad quad-0"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.47.jpeg'); background-position: 0% 0%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-1"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.47.jpeg'); background-position: 100% 0%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-2"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.47.jpeg'); background-position: 0% 100%; background-size: 200% 200%;"></div></div>
+            <div class="quad quad-3"><div class="quad-bg" style="background-image: url('static/img/WhatsApp Image 2026-04-14 at 10.38.47.jpeg'); background-position: 100% 100%; background-size: 200% 200%;"></div></div>
+          </div>
+        </div>
+        <div class="bag-nav" id="bagNav"></div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div> Scroll to explore
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-item">Ember · Black & Olive <span class="marquee-sep">✦</span> Aqua · White & Cherry Red <span class="marquee-sep">✦</span> Aero · Black & Purple <span class="marquee-sep">✦</span> Terra · White & Heather Brown <span class="marquee-sep">✦</span> Artisan Leather <span class="marquee-sep">✦</span> Elemental Design</div>
+      <div class="marquee-item">Ember · Black & Olive <span class="marquee-sep">✦</span> Aqua · White & Cherry Red <span class="marquee-sep">✦</span> Aero · Black & Purple <span class="marquee-sep">✦</span> Terra · White & Heather Brown <span class="marquee-sep">✦</span> Artisan Leather <span class="marquee-sep">✦</span> Elemental Design</div>
+    </div>
+  </div>
+
+  <section id="collection">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-label">The Four Forces</div>
+        <h2 class="section-title"><em>Ember · Aqua · Aero · Terra</em><br>Elemental Collection</h2>
+      </div>
+      <a href="#" class="section-link">View All →</a>
+    </div>
+    <div class="cards-scroll" id="productGrid"></div>
+  </section>
+
+  <section id="feature">
+    <div class="feature-visual reveal">
+      <img class="feature-img-main" id="featureMainImg" alt="Ember by NOVE">
+      <img class="feature-img-accent" id="featureAccentImg" alt="Detail">
+      <div class="feature-tag">Elemental Alchemy</div>
+    </div>
+    <div class="feature-text reveal">
+      <div class="section-label">The Philosophy</div>
+      <h2 class="section-title">Four elements,<br><em>one soul.</em></h2>
+      <div style="margin-top: 40px;">
+        <p class="feature-list-text" style="margin-bottom: 20px;"><strong>Ember</strong> — Black & Olive Green. Born from fire. Structured yet fluid, a symbol of quiet power and transformation.</p>
+        <p class="feature-list-text" style="margin-bottom: 20px;"><strong>Aqua</strong> — White & Cherry Red. Fluid, adaptive, and serene. Curved lines, water-inspired drape, effortless movement.</p>
+        <p class="feature-list-text" style="margin-bottom: 20px;"><strong>Aero</strong> — Black & Purple. Weightless elegance meets mystical depth. Architectural precision with an air of ethereal grace.</p>
+        <p class="feature-list-text" style="margin-bottom: 20px;"><strong>Terra</strong> — White & Heather Brown. Grounded strength. Earthy textures, organic contours, a tribute to timeless resilience.</p>
+        <p class="feature-list-text" style="font-weight: 500; color: var(--black); font-style: italic;">Crafted from premium vegan leather & recycled hardware. Each piece is a manifesto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="banner">
+    <div class="banner-content reveal">
+      <div class="banner-eyebrow">Limited Edition · Elemental Series</div>
+      <h2 class="banner-title">Carry the<br><span>elements.</span></h2>
+      <a href="#" class="btn-primary">Discover the Alchemy</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">NOVE</div>
+        <p class="footer-desc">Where artisan craft meets contemporary design. Ember · Aqua · Aero · Terra</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul><li><a href="#">Ember Collection</a></li><li><a href="#">Aqua Shoulder</a></li><li><a href="#">Aero Tote</a></li><li><a href="#">Terra Bucket</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul><li><a href="#">Our Story</a></li><li><a href="#">Craftsmanship</a></li><li><a href="#">Sustainability</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul><li><a href="#">Size Guide</a></li><li><a href="#">Care</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NOVE. All rights reserved.</span><span class="footer-gold">Crafted for the discerning.</span></div>
+  </footer>
+
+  <script>
+    // Hero split cards rotation
+    const bagCards = document.querySelectorAll('.bag-card');
+    const navContainer = document.getElementById('bagNav');
+    let currentIdx = 0;
+    let autoInterval;
+
+    function goToSlide(index) {
+      if (index === currentIdx) return;
+      bagCards[currentIdx].classList.remove('active');
+      currentIdx = index;
+      bagCards[currentIdx].classList.add('active');
+      document.querySelectorAll('.bag-dot').forEach((dot, i) => dot.classList.toggle('active', i === currentIdx));
+    }
+    function nextSlide() { goToSlide((currentIdx + 1) % bagCards.length); }
+    for (let i = 0; i < bagCards.length; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('bag-dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => { clearInterval(autoInterval); goToSlide(i); autoInterval = setInterval(nextSlide, 3800); });
+      navContainer.appendChild(dot);
+    }
+    autoInterval = setInterval(nextSlide, 3800);
+
+    // FINAL Product Data with correct image mapping:
+    // Ember: 10.38.44.jpeg & 10.38.45 (2).jpeg
+    // Aqua: 10.38.46.jpeg & 10.38.46 (1).jpeg
+    // Aero: 10.38.47 (2).jpeg & 10.38.47 (1).jpeg
+    // Terra: 10.38.47.jpeg & 10.38.46 (2).jpeg
+    const products = [
+      { 
+        name: 'Ember Shoulder', 
+        price: '₹21,900', 
+        color1: 'Black', 
+        color1Class: 'swatch-black', 
+        color2: 'Olive Green', 
+        color2Class: 'swatch-olive', 
+        img1: 'WhatsApp Image 2026-04-14 at 10.38.44.jpeg', 
+        img2: 'WhatsApp Image 2026-04-14 at 10.38.45 (2).jpeg' 
+      },
+      { 
+        name: 'Aqua Crescent', 
+        price: '₹23,500', 
+        color1: 'White', 
+        color1Class: 'swatch-white', 
+        color2: 'Cherry Red', 
+        color2Class: 'swatch-cherry', 
+        img1: 'WhatsApp Image 2026-04-14 at 10.38.46.jpeg', 
+        img2: 'WhatsApp Image 2026-04-14 at 10.38.46 (1).jpeg' 
+      },
+      { 
+        name: 'Aero Drifter', 
+        price: '₹19,900', 
+        color1: 'Black', 
+        color1Class: 'swatch-black', 
+        color2: 'Purple', 
+        color2Class: 'swatch-purple', 
+        img1: 'WhatsApp Image 2026-04-14 at 10.38.47 (2).jpeg', 
+        img2: 'WhatsApp Image 2026-04-14 at 10.38.47 (1).jpeg' 
+      },
+      { 
+        name: 'Terra Satchel', 
+        price: '₹24,200', 
+        color1: 'White', 
+        color1Class: 'swatch-white', 
+        color2: 'Heather Brown', 
+        color2Class: 'swatch-heather-brown', 
+        img1: 'WhatsApp Image 2026-04-14 at 10.38.47.jpeg', 
+        img2: 'WhatsApp Image 2026-04-14 at 10.38.46 (2).jpeg' 
+      }
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    
+    for (let i = 0; i < products.length; i++) {
+      const p = products[i];
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      const imgPath1 = `static/img/${p.img1}`;
+      const imgPath2 = `static/img/${p.img2}`;
+      card.innerHTML = `
+        <div class="card-img">
+          <img src="${imgPath1}" alt="${p.name}" id="img-prod-${i}" onerror="this.src='https://placehold.co/400x500/transparent?text=NOVE+${p.name}'">
+          <div class="card-overlay"><button class="card-overlay-btn">Add to Cart</button></div>
+        </div>
+        <div class="card-info">
+          <div class="card-color-row">
+            <div class="color-swatch ${p.color1Class}" data-img="${imgPath1}" data-imgid="img-prod-${i}" title="${p.color1}"></div>
+            <div class="color-swatch ${p.color2Class}" data-img="${imgPath2}" data-imgid="img-prod-${i}" title="${p.color2}"></div>
+          </div>
+          <div class="card-name">${p.name}</div>
+          <div class="card-price">${p.price}</div>
+          <div class="card-style">Elemental series · Limited</div>
+        </div>`;
+      productGrid.appendChild(card);
+    }
+
+    // Color swatch click handler
+    document.querySelectorAll('.color-swatch').forEach(swatch => {
+      swatch.addEventListener('click', (e) => {
+        const targetId = swatch.getAttribute('data-imgid');
+        const newSrc = swatch.getAttribute('data-img');
+        if (targetId && newSrc) {
+          const imgElement = document.getElementById(targetId);
+          if (imgElement) imgElement.src = newSrc;
+        }
+      });
+    });
+
+    // Feature images
+    document.getElementById('featureMainImg').src = "static/img/WhatsApp Image 2026-04-14 at 10.38.44.jpeg";
+    document.getElementById('featureAccentImg').src = "static/img/WhatsApp Image 2026-04-14 at 10.38.46.jpeg";
+    
+    document.getElementById('featureMainImg').onerror = () => { document.getElementById('featureMainImg').src = 'https://placehold.co/600x800/transparent?text=EMBER'; };
+    document.getElementById('featureAccentImg').onerror = () => { document.getElementById('featureAccentImg').src = 'https://placehold.co/300x300/transparent?text=AQUA'; };
+
+    // Add to cart toast
+    document.querySelectorAll('.card-overlay-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const cardDiv = btn.closest('.product-card');
+        const name = cardDiv?.querySelector('.card-name')?.innerText || 'Elemental piece';
+        const toast = document.createElement('div');
+        toast.textContent = `✦ ${name} added to your carrier ✦`;
+        toast.style.cssText = 'position:fixed;bottom:30px;right:30px;background:var(--gold);color:black;padding:12px 24px;border-radius:40px;font-size:11px;letter-spacing:0.2em;z-index:10001;opacity:0;transform:translateY(20px);transition:0.3s;font-weight:500;';
+        document.body.appendChild(toast);
+        setTimeout(() => { toast.style.opacity = '1'; toast.style.transform = 'translateY(0)'; }, 10);
+        setTimeout(() => toast.remove(), 2500);
+      });
+    });
+
+    document.getElementById('signInBtn')?.addEventListener('click', () => alert('NOVE Atelier — Sign In coming soon.'));
+    document.getElementById('signUpBtn')?.addEventListener('click', () => alert('Join NOVE Collective — registration opening soon.'));
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => obs.observe(r));
+
+    window.addEventListener('scroll', () => { document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 80); });
+    const track = document.getElementById('marqueeTrack');
+    if (track) track.innerHTML += track.innerHTML;
+  </script>
+</body>
+
+</html>

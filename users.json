@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "username": "Jash123",
+    "email": "jashtrivedi98@gmail.com",
+    "password": "Jash@345",
+    "role": "Customer",
+    "first_name": "Jash",
+    "last_name": "Trivedi",
+    "phone": "+918849715716",
+    "dob": "2004-09-24",
+    "created_at": "2026-04-23T11:48:35.511651",
+    "is_active": true
+  }
+]

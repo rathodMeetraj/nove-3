@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | NOVE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #c9a96e;
+      --white: #faf8f5;
+      --gray: #8a8a8a;
+      --charcoal: #2c2c2c;
+      --light-bg: #f5f2ed;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .login-container {
+      max-width: 480px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.04), 0 8px 16px rgba(0,0,0,0.02);
+      padding: 48px 40px;
+      border: 1px solid rgba(201,169,110,0.2);
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .brand a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      letter-spacing: 0.3em;
+      color: var(--charcoal);
+      text-decoration: none;
+      font-weight: 300;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--charcoal);
+    }
+    .sub {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray);
+      margin-bottom: 32px;
+      letter-spacing: 0.2px;
+    }
+    .input-group {
+      margin-bottom: 24px;
+    }
+    label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--light-bg);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      transition: all 0.2s;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201,169,110,0.2);
+    }
+    .btn-login {
+      width: 100%;
+      background: var(--charcoal);
+      color: var(--white);
+      border: none;
+      padding: 14px;
+      border-radius: 40px;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 8px;
+    }
+    .btn-login:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+      transform: translateY(-2px);
+    }
+    .btn-login:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .extra-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      font-size: 11px;
+    }
+    .extra-links a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .extra-links a:hover {
+      color: var(--gold);
+    }
+    .register-prompt {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      font-size: 12px;
+      color: var(--gray);
+    }
+    .register-prompt a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .error-message {
+      background: rgba(220, 53, 69, 0.1);
+      color: #dc3545;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      margin-bottom: 20px;
+      text-align: center;
+      display: none;
+    }
+    .error-message.show {
+      display: block;
+    }
+    @media (max-width: 520px) {
+      .login-container { padding: 32px 24px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="login-container">
+  <div class="brand"><a href="/">NOVE</a></div>
+  <h1>Welcome back</h1>
+  <div class="sub">Sign in to your account</div>
+
+  <div class="error-message" id="errorMessage"></div>
+
+  <div class="input-group">
+    <label>Email Address</label>
+    <input type="email" id="loginEmail" placeholder="hello@nove.com">
+  </div>
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" id="loginPassword" placeholder="••••••••">
+  </div>
+  <button class="btn-login" id="doLogin">Sign In</button>
+
+  <div class="extra-links">
+    <a href="#">Forgot password?</a>
+    <a href="/register">Create account</a>
+  </div>
+  <div class="register-prompt">
+    New to NOVE? <a href="/register">Join the atelier →</a>
+  </div>
+</div>
+
+<script>
+  const loginBtn = document.getElementById('doLogin');
+  const emailInput = document.getElementById('loginEmail');
+  const passwordInput = document.getElementById('loginPassword');
+  const errorDiv = document.getElementById('errorMessage');
+
+  async function showError(message) {
+    errorDiv.textContent = message;
+    errorDiv.classList.add('show');
+    setTimeout(() => {
+      errorDiv.classList.remove('show');
+    }, 3000);
+  }
+
+  async function handleLogin() {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    if (!email || !password) {
+      showError('Please enter both email and password.');
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Signing in...';
+
+    try {
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        alert(data.message);
+        window.location.href = '/';
+      } else {
+        showError(data.message || 'Invalid email or password.');
+      }
+    } catch (error) {
+      console.error('Login error:', error);
+      showError('Network error. Please try again.');
+    } finally {
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Sign In';
+    }
+  }
+
+  loginBtn.addEventListener('click', handleLogin);
+
+  // Allow Enter key to submit
+  emailInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleLogin();
+  });
+  passwordInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleLogin();
+  });
+</script>
+</body>
+</html>
